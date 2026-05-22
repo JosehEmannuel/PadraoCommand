@@ -1,0 +1,42 @@
+@startuml
+
+interface Comando {
+    +executar()
+}
+
+class Drone {
+    -identificador : String
+    -voando : boolean
+    +decolar()
+    +pousar()
+    +entregarPacote()
+    +retornarBase()
+}
+
+class DecolarCommand
+class PousarCommand
+class EntregarPacoteCommand
+class RetornarBaseCommand
+
+class CentralControle {
+    -historico : List<String>
+    +executarComando()
+    +exibirHistorico()
+}
+
+class Main
+
+Comando <|.. DecolarCommand
+Comando <|.. PousarCommand
+Comando <|.. EntregarPacoteCommand
+Comando <|.. RetornarBaseCommand
+
+DecolarCommand --> Drone
+PousarCommand --> Drone
+EntregarPacoteCommand --> Drone
+RetornarBaseCommand --> Drone
+
+Main --> CentralControle
+Main --> Drone
+
+@enduml
